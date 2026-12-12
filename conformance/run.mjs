@@ -26,7 +26,13 @@ function readCases() {
     for (const chunk of chunks) {
       const heading = chunk.slice(0, chunk.indexOf("\n")).trim();
       const block = lang => new RegExp("```" + lang + "\\n([\\s\\S]*?)```").exec(chunk)?.[1];
-      const source = block("chartdown"), expected = block("json"), display = block("display");
+      // A chartdown block can name how the file is saved: `crlf` line endings, a `bom` at the start (spec 2).
+      const opened = /```chartdown((?: +[a-z]+)*)\n([\s\S]*?)```/.exec(chunk);
+      const saved = opened ? opened[1].trim().split(/ +/).filter(Boolean) : [];
+      let source = opened?.[2];
+      if (source !== undefined && saved.includes("crlf")) source = source.replace(/\n/g, "\r\n");
+      if (source !== undefined && saved.includes("bom")) source = "\uFEFF" + source;
+      const expected = block("json"), display = block("display");
       const canonical = block("canonical");
       if (source === undefined || (expected === undefined) === (canonical === undefined)) {
         throw new Error(`${file}: "${heading}" needs a chartdown block and a json or canonical block`);

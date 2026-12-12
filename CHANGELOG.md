@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.10 clarifications
+- What MUST, SHOULD and MAY mean in the spec: BCP 14 (RFC 2119 and RFC 8174), only in capitals.
+- Line endings (spec 2): a parser ignores every carriage return and a byte order mark at the start, so a file saved with CRLF on Windows reads the same, with the same line numbers. Writers save LF with no byte order mark (spec C).
+- Compatibility (spec 3): what 1.0 will promise. A 1.x version only adds; a chart that reads with no warnings reads the same, with the same JSON form and canonical text, in every later 1.x. Breaking changes wait for 2.0, and a deprecated spelling keeps reading until then.
+- Grammar (spec 15): `NL`, `text`, `value` and `UTF8-non-ascii` are defined; `CHAR` is no longer used.
+- Conformance: 2 cases for line endings and the byte order mark (179 in all). A `chartdown` block can say `crlf` or `bom` after its name, and the runner gives the parser the chart that way.
+- README: ChartDown/parser reads 0.10.
+- Charts read the same as before.
+
 ## 0.10 (draft)
 - How an app writes ChartDown from the JSON form: the canonical text (spec Appendix C). A chart built with a toolbar or a grid saves the same way in every app and reads back as the same chart; writing it again changes nothing. Header order, notes, `@use`, when `@key`, `@meter` and `@tempo` are written, the order of the parts of a bar, one spelling for reserved words, and which `:beats` are written. An editor that changes a hand-written file keeps the lines it doesn't touch, with their comments and spellings (C.6).
 - The syntax doesn't change. Every 0.9 chart parses the same, except a `@key` just before `@use` (below).
