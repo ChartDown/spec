@@ -497,3 +497,37 @@ chartdown: 0.11
 ## A
 1:3 4:3 | 1:3 4:2 5:0
 ```
+
+### C.4 A vamp is written :| vamp, %% once for its two bars, and feel marks and dynamics for some players in their place
+
+```chartdown
+## A
+|: 1 {drums: in} {drums: p} {half-time} | 4 {2x: f} | %% :| vamp
+5
+```
+
+```canonical
+---
+chartdown: 0.11
+---
+
+## A
+|: {half time} {drums: p} 1 {drums: in} | {2x: f} 4 | %% :| vamp
+5
+```
+
+### C.5 Optional and accented chords: parentheses around the hold, ^ before ! and ~
+
+```chartdown
+## A
+'(<5>):2~^ 1:2 | (4) 1!^
+```
+
+```canonical
+---
+chartdown: 0.11
+---
+
+## A
+'(<5>)^~ 1 | (4) 1^!
+```

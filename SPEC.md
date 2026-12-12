@@ -1,6 +1,6 @@
 # ChartDown Specification
 
-**Version 0.10 (draft)** · File extension: `.chartdown` · Encoding: UTF-8
+**Version 0.11 (draft)** · File extension: `.chartdown` · Encoding: UTF-8
 
 This specification is released under CC0 1.0 Universal. Anyone may implement,
 extend, or redistribute it, with no permission needed.
@@ -60,7 +60,7 @@ Each line is `name: value`. Names are case-insensitive.
 
 | Name | Meaning | Example |
 |---|---|---|
-| `chartdown` | Version of this spec the file was written for | `0.10` |
+| `chartdown` | Version of this spec the file was written for | `0.11` |
 | `instruments` | Extra instrument roles used in this file (see 4.1) | `cello, banjo` |
 | `title` | Song title | `Open Road` |
 | `artists` | Writers or artists | `A, B` |
@@ -200,6 +200,11 @@ renderer SHOULD warn when they do not.
 Tokens in the same bar that have no `:beats` share the beats that are left over
 evenly. This also applies to rests (`x`) and riffs (see 7 and 7.1).
 
+`:beats` says where a chord falls, not a full rhythm. Like a written Nashville
+chart, ChartDown leaves exact rhythm to the players, with pushes, holds and
+stabs (8) for the hits that matter. A swing or triplet feel goes in the `feel`
+header (3).
+
 ```
 1:3 4:1        four beats in 4/4: three of 1, one of 4
 1! x:3         one beat of 1 (stab), then three beats of rest
@@ -271,6 +276,25 @@ number.
 [p:2] 5 | 1 | 4 | 5 | 1
 ```
 
+### 5.4 Bar numbers
+
+Every bar has a number in its section, so a note, a cue sheet or a tool can
+point to it.
+
+- Bars are numbered from 1 in each section, in the order they are written,
+  across all its rows. Repeats and endings are not expanded: a repeated bar
+  keeps one number.
+- A pickup (5.3) is bar 0.
+- `%%` (7) counts as two bars, the two bars it stands for.
+- An empty bar between two `|` is not a bar (15), so it takes no number.
+- A section made with `@use` (5.2) numbers its copied bars from 1, as the
+  original does, whatever its count.
+- Section names are compared without case and without spaces at both ends:
+  `@use chorus` finds `## Chorus`. When two sections have the same name, the
+  first is the first occurrence, the next the second, and so on.
+
+The play order in the JSON form (Appendix A) points to bars by these numbers.
+
 ## 6. Chords
 
 A chord is `root` + optional `quality` + optional `/bass`.
@@ -315,6 +339,12 @@ A parser SHOULD give a quality in its canonical form, in the JSON form too. A
 quality that does not fit this vocabulary passes through as written, with no
 warning, and a renderer shows it as written.
 
+**Signs in a quality.** A quality is made of letters, digits, `#`, `+`, `-`,
+`(`, `)`, `,` and the alias signs `°`, `ø` and `Δ`. A chord whose quality has
+any other sign, such as `1^7` or `1:2/3`, cannot be read: it is a warning, and
+the rest of the bar is still read (13). The other signs are kept for marks
+(8), so a mark is never read as part of a quality.
+
 **Reading roots.** A number root is one digit, so in `57` the root is `5` and
 the quality is `7`. After a letter, `b` or `#` belongs to the root, so `Bb9` is
 Bb with a `9`, not B with a `b9`.
@@ -332,7 +362,12 @@ rules as the root.
 | `x:beats` | No chord for part of a bar (a partial rest or stop), for example `1! x:3` |
 | `R[ ... ]` | Unison riff: a line played in single notes (see 7.1) |
 | `%` | Repeat the previous bar |
+| `%%` | Repeat the previous two bars. It stands alone in a full bar and counts as two bars (5.4), so `1 \| 4 \| %%` is four bars: 1, 4, 1, 4 |
 | `=` | Continue the previous chord, tied across the barline |
+
+`%%` with other tokens in its bar, or in a pickup or a one-bar meter, is a
+warning, and the sign is skipped. `%%` with fewer than two bars before it in
+its section is a warning; it still counts as two bars.
 
 ### 7.1 Unison riffs
 
@@ -358,25 +393,38 @@ format.
 
 Marks attach to a chord. Order inside a token:
 
-`'` or `''` (push) · `<` `>` (hold) · chord · `:beats` · `!` and `~`
+`'` or `''` (push) · `(` `)` (optional) · `<` `>` (hold) · chord · `:beats` ·
+`^`, `!` and `~`
 
 | Mark | Where | Meaning | Example |
 |---|---|---|---|
 | `'` | before | **Push**: play early, an eighth note ahead | `'4` |
 | `''` | before | **Short push**: play early, a sixteenth note ahead | `''4` |
 | `<` `>` | around | **Hold**: a long sustained chord (diamond) | `<1>` |
+| `(` `)` | around | **Optional chord**: a passing chord the players may play or leave out, keeping the chord before it | `(5)` |
+| `^` | after | **Accent**: hit it hard, and let it ring | `4^` |
 | `!` | after | **Stab**: short, accented, cut off | `1!` |
 | `~` | after | **Fermata**: hold until cued | `<1>~` |
 
 Pushes are note values (eighth, sixteenth), whatever the meter. Several marks
-can combine: `'4:2!`.
+can combine: `'4:2!`, `(<5>)`, `'1^~`. The marks after the chord may come in
+any order. A stab is already accented, so `1^!` reads as `1!` with an accent.
+
+The parentheses go around the chord and its hold, inside the push and before
+`:beats`: `'(5):2`. An optional chord takes its share of the bar like any
+other chord. In `7(b9)`, parentheses after a root are part of the quality (6).
 
 ## 9. Dynamics and cues
 
 Text in curly braces `{ }` attaches to the bar it appears in.
 
 - **Dynamics:** `{pp}`, `{p}`, `{mp}`, `{mf}`, `{f}`, `{ff}`, `{cresc}`,
-  `{decresc}`. Renderers draw these as dynamic marks.
+  `{decresc}`. Renderers draw these as dynamic marks. `{cresc}` and
+  `{decresc}` last until the next dynamic, and a renderer MAY draw them as a
+  wedge (a hairpin) up to it.
+- **Dynamics for some players:** `{drums: p}` is a dynamic for the drummer
+  only, and `{2x: f}` or `{2x bass: f}` a dynamic for one pass (9.1). Only
+  dynamics take instruments and passes: `{drums: rit}` is an ordinary cue.
 - **Cues for everyone:** any other text, for example `{watch me}`.
 - **Cues for one instrument:** `{instrument: text}`, using the roles in 4.1.
 
@@ -388,10 +436,19 @@ Text in curly braces `{ }` attaches to the bar it appears in.
   tempo marks. A lasting tempo change uses `@tempo` (see 11.3).
 - **Navigation marks:** `{segno}`, `{coda}`, `{to coda}` and the jumps listed
   in 10.1.
+- **Feel marks:** `{half time}`, `{double time}` and `{normal time}`. The
+  band plays the groove at half or double the pulse, or back to normal, from
+  this bar until the next feel mark, across sections. The tempo stays the
+  same: a feel mark does not change what `@tempo` counts (11.3).
 
-Dynamics, tempo marks and navigation marks are **reserved words**: they are
-case-insensitive, and dots and spaces inside them are ignored (`{D.S. al Coda}`
-and `{ds al coda}` are the same mark). Any other text is a cue.
+Dynamics, tempo marks, navigation marks and feel marks are **reserved words**:
+they are case-insensitive, and dots and spaces inside them are ignored
+(`{D.S. al Coda}` and `{ds al coda}` are the same mark). Hyphens are ignored in
+feel marks too: `{half-time}` is `{half time}`. Any other text is a cue.
+
+**Braces with only signs**, such as `{<}`, `{>}` or `{*}` (no letter, digit
+or character beyond ASCII), are kept for later versions of ChartDown. They are
+a warning, and nothing is added to the bar.
 
 ### 9.1 Cues for one pass
 
@@ -428,6 +485,7 @@ most **8 words**, and a parser SHOULD warn when it is longer (see 14).
 | `\|:` at the start of a row | Repeat starts at the first bar |
 | `:\|` at the end of a row | Repeat ends at the last bar |
 | `:\| 3x` | Play the repeated bars three times in total (default is 2). `:\| x3` is the same (0.5 and earlier) |
+| `:\| vamp` | **Vamp**: repeat until the MD cues the way out |
 | `[1]` at the start of a bar | First ending |
 | `[2]` at the start of a bar | Second ending |
 | `[1,2]` | An ending used on several passes |
@@ -440,6 +498,28 @@ most **8 words**, and a parser SHOULD warn when it is longer (see 14).
 A `:|` with no `|:` before it in the same section repeats from the first bar of
 the section. An ending covers its bar and the bars after it, up to the end of
 its row or the next ending.
+
+**Vamps.** `:| vamp` (in any case) repeats the bars an open number of times,
+until the MD cues the band out. The band then plays on past the `:|`.
+
+```
+## Outro
+> MD: Vamp until I cue the ending.
+|: 4 | 5 | 6m | [1] 1 :| vamp
+[2] <1>~
+```
+
+- In a vamp, the first ending is the loop: it plays on every pass but the
+  last. The last ending is the way out.
+- Cues and MD notes for one pass (9.1) work in a vamp: `{3x drums: in}`
+  comes in on the third time through.
+- The JSON form and the play order (Appendix A) can't know how long the band
+  vamps. They play a vamp as many passes as its endings, cues and MD notes
+  for one pass name, at least 2, and the last of them is the way out.
+- After a D.S. or D.C. jump, a vamp plays its last pass only, like other
+  repeats (10.1).
+- A renderer SHOULD mark a vamp as open, for example "vamp" or "until cue",
+  in place of a count.
 
 ### 10.1 Navigation
 
@@ -588,6 +668,15 @@ A renderer SHOULD be able to show a chart in either style.
    (sharps).
 6. A transposed key takes its common name. Major: C, Db, D, Eb, E, F, F#, G,
    Ab, A, Bb, B. Minor: Cm, C#m, Dm, Ebm, Em, Fm, F#m, Gm, G#m, Am, Bbm, Bm.
+7. **Transposing instruments.** Numbers are the same for every player, but a
+   horn player reading letters reads them at written pitch. A renderer SHOULD
+   offer letter views for Bb instruments (a major second above concert pitch:
+   trumpet, tenor and soprano sax, clarinet), Eb instruments (a major sixth
+   above: alto and baritone sax) and F instruments (a perfect fifth above:
+   French horn). The player picks one, because a role such as `sax` doesn't
+   say which instrument it is. Such a view is the chart shown in a display key
+   moved by that interval, with key names as in rule 6: in `key: C`, a Bb
+   instrument reads in D.
 
 Degree to semitone (major scale): 1=0, 2=2, 3=4, 4=5, 5=7, 6=9, 7=11.
 `b` lowers by one semitone, `#` raises by one.
@@ -654,7 +743,7 @@ warning.
 **Rows and bars**
 
 ```
-row        = [ "|:" / "|" ] bar *( "|" bar ) [ ":|" *WSP [ count ] / "|" ]
+row        = [ "|:" / "|" ] bar *( "|" bar ) [ ":|" *WSP [ count / "vamp" ] / "|" ]   ; vamp in any case
 count      = 1*DIGIT *WSP "x" / "x" *WSP 1*DIGIT         ; x in any case
 bar        = [ pickup ] [ meter ] [ ending ] *( token / cue / lyric )
 pickup     = "[p:" number "]"
@@ -675,16 +764,17 @@ lyric      = DQUOTE *( %x20-21 / %x23-7E / UTF8-non-ascii ) DQUOTE
 **Tokens and chords**
 
 ```
-token      = "%" / "=" / rest / riff / chord-tok
+token      = "%%" / "%" / "=" / rest / riff / chord-tok
 rest       = ( "x" / "X" ) [ ":" number ]
 riff       = "R[" *WSP riff-note *( 1*WSP riff-note ) *WSP "]" [ ":" number ]
 riff-note  = ( root / "x" ) [ ":" number ]
-chord-tok  = [ "''" / "'" ] ( chord / "<" chord ">" ) [ ":" number ] *( "!" / "~" )
+chord-tok  = [ "''" / "'" ] ( held / "(" held ")" ) [ ":" number ] *( "^" / "!" / "~" )
+held       = chord / "<" chord ">"
 chord      = root quality [ "/" root ]
 root       = number-root / letter-root
 number-root = [ "b" / "#" ] %x31-37               ; one digit, 1 to 7
 letter-root = %x41-47 [ "b" / "#" ]               ; A to G, uppercase
-quality    = *( %x21-2E / %x30-7E / UTF8-non-ascii ) ; anything up to "/", read as in 6
+quality    = *( ALPHA / DIGIT / "#" / "+" / "-" / "(" / ")" / "," / "°" / "ø" / "Δ" )   ; read as in 6
 number     = 1*DIGIT [ "." 1*DIGIT ]
 ```
 
@@ -696,32 +786,54 @@ number     = 1*DIGIT [ "." 1*DIGIT ]
 
 ```
 cue-body   = reserved / [ passes *WSP ] [ roles *WSP ":" *WSP ] text
+           ; text with only ASCII signs is kept for later versions (9)
 passes     = 1*DIGIT "x" *( *WSP "," *WSP 1*DIGIT "x" )
 roles      = role *( ( "," / "/" / "&" / 1*WSP ) role )
 role       = standard role name (see 4.1) / id declared in the instruments header
 ```
 
 A cue whose text, compared without case, dots or spaces, is one of these words
-is a reserved word, not a cue:
+is a reserved word, not a cue. A dynamic may also follow passes or roles
+(`{2x drums: p}`, 9); the other reserved words stand alone.
 
 | Kind | Words |
 |---|---|
 | Dynamics (9) | `pp`, `p`, `mp`, `mf`, `f`, `ff`, `cresc`, `decresc` |
 | Tempo marks (9) | `rit`, `accel`, `a tempo` |
 | Navigation (10.1) | `segno`, `coda`, `to coda`, `fine`, `D.S.`, `D.S. al Coda`, `D.S. al Fine`, `D.C.`, `D.C. al Coda`, `D.C. al Fine` |
+| Feel (9) | `half time`, `double time`, `normal time` (hyphens ignored too) |
 
 So `{D.S. AL CODA}`, `{ds al coda}` and `{D.S.al Coda}` are the same mark.
 
 ## 16. Roadmap
 
-Ideas under consideration, not yet part of the format:
+Ideas under consideration, not yet part of the format. Each can come in a 1.x
+version without changing how a 1.0 chart reads (3):
 
 - **Layers:** a separate file of MD notes that sits on top of a chart without
-  changing it, anchored to section names and bar numbers.
-- Rehearsal marks, a `capo` header, hairpins (crescendo and decrescendo
-  wedges).
+  changing it, anchored to sections and bars as 5.4 numbers them. Layers
+  would be a companion spec of their own.
+- **A `capo` header** for guitar players. Today a `capo:` line is kept as an
+  unknown header name (3).
+
+Decided, and not planned: hairpins with a syntax of their own (`{cresc}` and
+`{decresc}` last until the next dynamic, 9), rehearsal marks (the section name
+is the mark; a renderer may letter sections A, B, C), and key changes in the
+middle of a row (`@key` changes the key from the next row, 11.1).
 
 ## 17. Changelog
+
+- **0.11** Marks a band plays by: vamps (`:| vamp`, 10), accents (`4^`, 8),
+  optional chords (`(5)`, 8), two-bar repeats (`%%`, 7), feel marks
+  (`{half time}`, `{double time}`, `{normal time}`, 9) and dynamics for some
+  players or one pass (`{drums: p}`, 9). Bar numbers are defined (5.4).
+  Renderers offer letter views for Bb, Eb and F instruments (12). Changes in
+  how a 0.10 chart reads: a quality with a sign outside 6's list (`1^7`,
+  `1:2/3`) can't be read, where it passed through; `1^`, `1!^` and `(5)` are
+  marks; `{half time}`, `{double time}` and `{normal time}` are feel marks,
+  not cues; `{drums: p}` and `{2x: f}` are dynamics, not cues; braces with
+  only signs (`{<}`) are a warning, not a cue. JSON form: `accent`,
+  `optional`, `repeat2`, `vamp`, `timeFeel` and `roleDynamics`.
 
 - **0.10 clarifications** What MUST, SHOULD and MAY mean (BCP 14). Line
   endings and the byte order mark (2): a CRLF file reads the same as an LF
@@ -782,7 +894,7 @@ know.
 
 ```json
 {
-  "chartdown": "0.10",
+  "chartdown": "0.11",
   "meta": { "title": "Open Road", "key": "G", "tempo": "76" },
   "key": "G",
   "minor": false,
@@ -801,15 +913,18 @@ know.
           "bars": [
             {
               "number": 1, "beats": 4, "pickup": false, "meter": null,
-              "repeatStart": false, "repeatEnd": false, "times": null,
+              "repeatStart": false, "repeatEnd": false, "times": null, "vamp": false,
               "ending": null,
-              "dynamic": "mf", "tempoMark": null, "nav": ["segno"],
+              "dynamic": "mf",
+              "roleDynamics": [ { "roles": ["bass"], "passes": [], "dynamic": "p" } ],
+              "tempoMark": null, "timeFeel": "half", "nav": ["segno"],
               "cues": [ { "roles": ["drums"], "passes": [], "text": "in" } ],
               "lyric": "Take the open road",
               "items": [
                 { "type": "chord", "root": "4", "degree": 5, "quality": "",
                   "bass": null, "bassDegree": null, "beats": 4,
-                  "push": 0, "hold": false, "stab": false, "fermata": false }
+                  "push": 0, "hold": false, "stab": false, "fermata": false,
+                  "accent": true, "optional": false }
               ]
             }
           ]
@@ -830,14 +945,19 @@ know.
 | `sections[].use`, `times` | The section named by `@use`, and the count after it (see 5.2); `null` when there is none |
 | `rows[].key`, `minor`, `meter`, `tempo` | Key, minor or not, meter and tempo in effect for the row (after `@key`, `@meter`, `@tempo`); `tempo` is the number as written, or `null` |
 | `rows[].tempoUnit`, `tempoEpm` | The beat unit the row's tempo counts, written or from the meter (see 11.3), and that tempo in eighth notes per minute; both `null` with no tempo or with `?` |
-| `bars[].number` | Bar number in its section: 0 for a pickup, then 1, 2, ... |
+| `bars[].number` | Bar number in its section, as 5.4 numbers it: 0 for a pickup, then 1, 2, ... |
 | `bars[].beats` | Length of the bar in beats (see 5.1, 5.3, 11.2) |
 | `bars[].meter` | The one-bar meter from `[m:N/D]`, or `null` |
-| `bars[].times` | Total passes on the bar that ends a repeat, otherwise `null` |
+| `bars[].times` | Total passes on the bar that ends a repeat, otherwise `null`. For a vamp, the passes the play order gives it (10) |
+| `bars[].vamp` | `true` on the bar that ends a vamp (`:\| vamp`, 10) |
+| `bars[].roleDynamics` | Dynamics for some players or for one pass (9): `{ "roles", "passes", "dynamic" }`, empty when there are none. `dynamic` holds the dynamic for everyone |
+| `bars[].timeFeel` | A feel mark on the bar (9): `half`, `double` or `normal`, or `null` |
 | `bars[].ending` | The passes written in `[ ]` on that bar (`[1, 2]`), or `null` |
 | `bars[].nav` | Navigation marks, normalized: `segno`, `coda`, `tocoda`, `fine`, `ds`, `dsalcoda`, `dsalfine`, `dc`, `dcalcoda`, `dcalfine` |
 | `cues[].passes`, `notes[].passes` | Passes from 9.1, empty for every pass |
-| `items[].type` | `chord`, `rest` (`x`), `riff`, `repeat` (`%`) or `tie` (`=`) |
+| `items[].type` | `chord`, `rest` (`x`), `riff`, `repeat` (`%`), `repeat2` (`%%`) or `tie` (`=`) |
+| `repeat2` `part` | `%%` gives two bars (5.4): the first holds `{ "type": "repeat2", "part": 1 }`, with the bar's cues and marks, and the second `{ "type": "repeat2", "part": 2 }` alone |
+| `accent`, `optional` | Chord marks `^` and `( )` (8) |
 | `root`, `bass` | As written (number or letter) |
 | `quality` | In its canonical form (see 6), or as written when it is not in the vocabulary |
 | `degree`, `bassDegree` | Semitones above the row's tonic, 0 to 11 (see 12), whatever the numbering |
@@ -899,7 +1019,7 @@ The writer reads `key`, `meter` and `tempo` from `meta` the way a parser does
 
 ```
 ---
-chartdown: 0.10
+chartdown: 0.11
 title: Open Road
 key: G
 tempo: 76
@@ -953,8 +1073,11 @@ Each row in the JSON form is one line. Bars are separated by ` | `, with no
 `|` at the start or the end of the line, except for repeats:
 
 - `|: ` at the start when the row's first bar has `repeatStart`.
-- ` :|` at the end when its last bar has `repeatEnd`, then ` 3x` when its
-  `times` is not 2.
+- ` :|` at the end when its last bar has `repeatEnd`, then ` vamp` when it
+  has `vamp`, or else ` 3x` when its `times` is not 2.
+
+The second bar of a `%%` (`repeat2` with `part` 2) is part of the sign: it is
+not written, and the first bar is written `%%` with its other parts.
 
 Inside a bar, the parts are written in this order, separated by one space:
 
@@ -964,16 +1087,19 @@ Inside a bar, the parts are written in this order, separated by one space:
 4. The navigation marks that act at the start of the bar: `{segno}`, `{coda}`.
 5. The dynamic: `{mf}`.
 6. The tempo mark: `{rit}`, `{accel}`, `{a tempo}`.
-7. The tokens (C.5).
-8. The cues, in order (C.2 says how roles and passes are written):
-   `{watch me}`, `{drums: in}`, `{2x: stop}`, `{2x drums: in}`.
-9. The lyric landmark: `"Take the open road"`.
-10. The navigation marks that act at the end of the bar: `{to coda}`, `{fine}`,
+7. The feel mark: `{half time}`, `{double time}`, `{normal time}`.
+8. The dynamics for some players, in order, with roles and passes as cues
+   have them: `{drums: p}`, `{2x: f}`.
+9. The tokens (C.5).
+10. The cues, in order (C.2 says how roles and passes are written):
+    `{watch me}`, `{drums: in}`, `{2x: stop}`, `{2x drums: in}`.
+11. The lyric landmark: `"Take the open road"`.
+12. The navigation marks that act at the end of the bar: `{to coda}`, `{fine}`,
     and the jump, written `{D.S.}`, `{D.S. al coda}`, `{D.S. al fine}`,
     `{D.C.}`, `{D.C. al coda}` or `{D.C. al fine}`.
 
 Navigation marks keep the order they have in `nav`, which is the order they
-were written in, so the text reads back the same (items 4 and 10 only say
+were written in, so the text reads back the same (items 4 and 12 only say
 where in the bar each one goes).
 
 ```
@@ -984,11 +1110,11 @@ where in the bar each one goes).
 
 | Item | Written |
 |---|---|
-| `chord` | Push (`'` or `''`), the chord in `< >` when it is a hold, `:beats` (below), then `!` for a stab and `~` for a fermata: `'4:2!`, `<1>~` |
+| `chord` | Push (`'` or `''`), `(` when it is optional, the chord in `< >` when it is a hold, `)` when it is optional, `:beats` (below), then `^` for an accent, `!` for a stab and `~` for a fermata: `'4:2!`, `<1>~`, `(5)`, `4^~` |
 | chord itself | `root`, `quality` (in its canonical form, 6), `/` and `bass` when there is one: `6m7`, `1/3`, `Bbmaj7/D` |
 | `rest` | `x`, with `:beats` (below) |
 | `riff` | `R[ ` notes separated by spaces ` ]`, then `:beats` (below). A note is its `root`, or `x` for a rest, with `:beats` (below) |
-| `repeat`, `tie` | `%`, `=` |
+| `repeat`, `repeat2`, `tie` | `%`, `%%`, `=` |
 
 **Which beats are written.** In a bar, chords, rests and riffs share its
 beats. The writer writes `:beats` on some of them so that a parser gets the

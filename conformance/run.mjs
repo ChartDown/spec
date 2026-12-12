@@ -16,7 +16,7 @@ import vm from "node:vm";
 const DIR = new URL("./", import.meta.url);
 
 // Spec sections with parser rules: each needs at least one case.
-const REQUIRED = ["2", "3", "4", "4.1", "5", "5.1", "5.2", "5.3", "6", "7", "7.1", "8", "9", "9.1",
+const REQUIRED = ["2", "3", "4", "4.1", "5", "5.1", "5.2", "5.3", "5.4", "6", "7", "7.1", "8", "9", "9.1",
   "10", "10.1", "11.1", "11.2", "11.3", "12", "13", "14", "15", "C", "C.1", "C.2", "C.3", "C.4", "C.5"];
 
 function readCases() {
