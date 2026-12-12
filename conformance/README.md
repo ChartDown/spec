@@ -62,7 +62,10 @@ rules has no case.
 ````
 
 - The heading starts with the spec section number, then the rule in plain words.
-- The `chartdown` block is the input.
+- The `chartdown` block is the input. It can name how the file is saved after
+  its name: ` ```chartdown crlf ` gives the parser the chart with CRLF line
+  endings, and ` ```chartdown bom ` with a byte order mark at the start (spec 2).
+  The runner adds them, so the case files stay plain LF text.
 - The `json` block is the whole JSON form (Appendix A) a correct parser produces.
 
 **How a result is compared**

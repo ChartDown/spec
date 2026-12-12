@@ -8,6 +8,11 @@ extend, or redistribute it, with no permission needed.
 ChartDown is an independent design. The only thing it shares with other chart
 formats is the Nashville Number System, a public musical convention.
 
+The key words MUST, MUST NOT, SHOULD, SHOULD NOT and MAY are to be read as
+described in BCP 14 (RFC 2119 and RFC 8174) when, and only when, they appear in
+capitals, as here. Everything else in this spec, including its examples, is a
+plain description of the format.
+
 ## 1. Goals
 
 1. Easy to type, and easy to read as raw text.
@@ -42,6 +47,12 @@ marks in 10.1.
 Blank lines are ignored. A line beginning with `//` is a comment and is not
 rendered.
 
+**Text and line endings.** A file is UTF-8 text. A line ends with a line feed
+(LF). A parser MUST ignore every carriage return (CR), so a file saved with
+CRLF line endings reads the same as one saved with LF, with the same line
+numbers. A byte order mark (U+FEFF) at the very start of the file MUST be
+ignored. Writers save LF only, with no byte order mark (Appendix C).
+
 ## 3. Header
 
 The header sits between two lines of three dashes, at the very top of the file.
@@ -68,6 +79,29 @@ If the closing `---` line is missing, the header ends at the first section line
 **Versions.** A parser SHOULD warn, on the `chartdown` line, when the file
 declares a version it does not read, and then read the file anyway. A file with
 no `chartdown` line is read as the latest version the parser knows.
+
+**Compatibility.** A version is `MAJOR.MINOR`, such as `0.10` or `1.2`. Before
+1.0, a version may change how a chart reads, and the changelog (17) says how.
+From 1.0 on:
+
+- A 1.x version only adds to the format. A chart that reads with no warnings
+  in one 1.x version reads the same in every later 1.x version: the same
+  JSON form (Appendix A) and still no warnings. A later version MAY add fields
+  to the JSON form, but never removes a field or changes what it means.
+- A chart that reads with warnings may read differently in a later 1.x
+  version, because new syntax can give a meaning to text that had none (an
+  unknown directive, a token that could not be read).
+- The canonical text (Appendix C) of a chart with no warnings stays the same
+  in every later 1.x version.
+- Anything else, such as a new meaning for something that already reads, is
+  a breaking change, and waits for 2.0.
+- A spelling that the spec wants to retire is marked as deprecated, and
+  parsers keep reading it with no warning until the next major version. Only
+  a spelling that Appendix C does not write can be deprecated in 1.x.
+
+A parser for a 1.x version reads every 1.x version up to its own. A file that
+declares a later 1.x version may use things it does not know yet, which give
+warnings (13), and everything else in the file still reads.
 
 **Minor keys.** In a minor key, `1` is the tonic. The tonic chord is `1m` and
 the relative major is `b3`. Example: in `key: Em`, `1m` is Em and `b3` is G.
@@ -582,7 +616,10 @@ CCLI) before copying lyrics into any tool.
 This grammar uses ABNF (RFC 5234). Literal strings in quotes are
 case-insensitive in ABNF; here they are **case-sensitive** unless a rule says
 otherwise. A parser reads a file line by line, and trims spaces and tabs at
-both ends of each line first.
+both ends of each line first. It drops a byte order mark and every carriage
+return before that (2), so a line ends with `NL`, a line feed. The core rules
+`ALPHA`, `DIGIT`, `WSP` and `DQUOTE` come from RFC 5234. `&section` means the
+next line is a section line, without taking it.
 
 **Lines**
 
@@ -592,8 +629,12 @@ header     = "---" NL *( field NL ) ( "---" NL / &section )
 field      = name *WSP ":" *WSP value / blank
 name       = ( ALPHA / "_" ) *( ALPHA / DIGIT / "_" / "-" )   ; any case
 line       = ( blank / comment / section / note / directive / row ) NL
+NL         = %x0A                 ; LF; carriage returns are already gone
 blank      = ""
-comment    = "//" *CHAR            ; only at the start of a line
+text       = *( WSP / %x21-7E / UTF8-non-ascii )   ; anything on one line
+value      = text
+UTF8-non-ascii = %x80-10FFFF        ; any character above U+007F, as UTF-8
+comment    = "//" text             ; only at the start of a line
 section    = "##" *"#" *WSP text
 note       = ">" [ " " ] ( md-note / text )
 md-note    = "MD" [ 1*WSP [ passes *WSP ] [ roles ] ] *WSP ":" *WSP text   ; MD in any case
@@ -681,6 +722,12 @@ Ideas under consideration, not yet part of the format:
   wedges).
 
 ## 17. Changelog
+
+- **0.10 clarifications** What MUST, SHOULD and MAY mean (BCP 14). Line
+  endings and the byte order mark (2): a CRLF file reads the same as an LF
+  file. What 1.0 will promise: a 1.x version only adds, and a chart with no
+  warnings reads the same in every later 1.x (3). The grammar defines `NL`,
+  `text`, `value` and `UTF8-non-ascii` (15). Charts read the same as before.
 
 - **0.10** How an app writes ChartDown from the JSON form: the canonical text
   (Appendix C), so a chart built with a toolbar or a grid saves the same way
@@ -831,9 +878,10 @@ A writer that follows it MUST meet two rules:
 - **Stable.** Writing the canonical text of a chart that is already canonical
   gives back the same text, character for character.
 
-The text is UTF-8, with a line feed (LF) at the end of every line and no
-spaces at the end of a line. Lines are written in this order: the header, a
-blank line, then each section, with a blank line between sections.
+The text is UTF-8 with no byte order mark, a line feed (LF) at the end of
+every line, no carriage returns, and no spaces at the end of a line. Lines are
+written in this order: the header, a blank line, then each section, with a
+blank line between sections.
 
 ### C.1 Header
 
