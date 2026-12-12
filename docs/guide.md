@@ -7,7 +7,7 @@ For every rule, see the [specification](../SPEC.md).
 
 ```
 ---
-chartdown: 0.10
+chartdown: 0.11
 title: Open Road
 key: G
 tempo: 76
@@ -73,10 +73,14 @@ A ChartDown app can show each player only the notes for their instrument.
 
 | You write | Meaning |
 |---|---|
-| `{p}` `{mf}` `{f}` `{cresc}` | Dynamics |
+| `{p}` `{mf}` `{f}` `{cresc}` | Dynamics (`{cresc}` lasts until the next dynamic) |
+| `{drums: p}` `{2x: f}` | A dynamic for some players, or for one pass |
+| `{half time}` `{double time}` `{normal time}` | Change the feel from this bar on; the tempo stays the same |
 | `'4` | Push: play it early (an eighth note) |
 | `''4` | Short push: a sixteenth note early |
 | `1!` | Stab: short and accented |
+| `4^` | Accent: hit it hard and let it ring |
+| `(5)` | Optional chord: play it, or keep the chord before it |
 | `<1>` | Hold the chord for the bar |
 | `=` | Keep holding into the next bar |
 | `<1>~` | Fermata: hold until cued |
@@ -84,6 +88,7 @@ A ChartDown app can show each player only the notes for their instrument.
 | `1! x:3` | Stop: hit on beat 1, then three beats of rest |
 | `R[ 1 3 4 #4 5 ]` | Unison riff: single notes instead of chords |
 | `%` | Repeat the previous bar |
+| `1 \| 4 \| %%` | `%%` repeats the two bars before it, and counts as two bars |
 
 A pickup (a short bar that leads into the first full bar) starts with `[p:beats]`:
 `[p:2] 5 | 1 | 4 | 5`. It is bar 0, and the full bars are counted from 1.
@@ -94,6 +99,14 @@ Say who plays a riff in an MD note: `> MD gtr, tpt: Unison riff in bar 2.`
 ```
 |: 6m | 4 | 1 | [1] 5 :| 2x
 [2] 5 4 5 5 |
+```
+
+To vamp, repeating until the MD cues the way out, end the repeat with `vamp`.
+The first ending is the loop and the last one is the way out:
+
+```
+|: 4 | 5 | 6m | [1] 1 :| vamp
+[2] <1>~
 ```
 
 To play a section again without retyping it:

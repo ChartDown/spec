@@ -7,7 +7,7 @@ Las reglas completas están en la [especificación](../SPEC.md) (en inglés).
 
 ```
 ---
-chartdown: 0.10
+chartdown: 0.11
 title: Open Road
 key: G
 tempo: 76
@@ -73,10 +73,14 @@ Una app compatible con ChartDown puede mostrarle a cada músico solo las notas d
 
 | Escribes | Significa |
 |---|---|
-| `{p}` `{mf}` `{f}` `{cresc}` | Dinámicas |
+| `{p}` `{mf}` `{f}` `{cresc}` | Dinámicas (`{cresc}` dura hasta la siguiente dinámica) |
+| `{drums: p}` `{2x: f}` | Una dinámica para algunos músicos o para una sola pasada |
+| `{half time}` `{double time}` `{normal time}` | Cambia el feel desde este compás; el tempo no cambia |
 | `'4` | Anticipación (push): se toca antes (una corchea) |
 | `''4` | Anticipación corta: una semicorchea antes |
 | `1!` | Corte: corto y acentuado |
+| `4^` | Acento: golpe fuerte que sigue sonando |
+| `(5)` | Acorde opcional: tócalo o mantén el acorde anterior |
 | `<1>` | Sostener el acorde todo el compás |
 | `=` | Seguir sosteniendo en el siguiente compás |
 | `<1>~` | Calderón: sostener hasta la señal |
@@ -84,6 +88,7 @@ Una app compatible con ChartDown puede mostrarle a cada músico solo las notas d
 | `1! x:3` | Corte: golpe en el tiempo 1 y tres tiempos de silencio |
 | `R[ 1 3 4 #4 5 ]` | Riff al unísono: notas sueltas en lugar de acordes |
 | `%` | Repetir el compás anterior |
+| `1 \| 4 \| %%` | `%%` repite los dos compases anteriores y cuenta como dos compases |
 
 Un pickup (compás corto que lleva al primer compás completo) empieza con `[p:tiempos]`:
 `[p:2] 5 | 1 | 4 | 5`. Es el compás 0 y los compases completos se cuentan desde 1.
@@ -94,6 +99,14 @@ Indica quién toca un riff en una nota MD: `> MD gtr, tpt: Riff al unísono en e
 ```
 |: 6m | 4 | 1 | [1] 5 :| 2x
 [2] 5 4 5 5 |
+```
+
+Para hacer un vamp, repetir hasta que el MD dé la señal de salida, termina la
+repetición con `vamp`. La primera casilla es el ciclo y la última es la salida:
+
+```
+|: 4 | 5 | 6m | [1] 1 :| vamp
+[2] <1>~
 ```
 
 Para tocar una sección otra vez sin reescribirla:
