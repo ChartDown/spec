@@ -308,7 +308,7 @@ details dd{margin:0;color:var(--faint)}
 /* ---------- Samples ---------- */
 const SAMPLES = {
 road: String.raw`---
-chartdown: 0.11
+chartdown: 1.0
 title: Open Road (example song)
 artists: ChartDown examples
 key: G
@@ -359,7 +359,7 @@ feel: Straight, building
 4 | 1 | 5sus 5 | <1>~
 `,
 lantern: String.raw`---
-chartdown: 0.11
+chartdown: 1.0
 title: Lantern Bay (example song)
 artists: ChartDown examples
 key: Em
@@ -390,7 +390,7 @@ b3 | b7 | 4m:3 5:3 | 1m
 {p} b6 | b7 | <1m>~
 `,
 tour: String.raw`---
-chartdown: 0.11
+chartdown: 1.0
 title: Syntax Tour
 key: D
 tempo: 90
@@ -399,7 +399,7 @@ feel: Straight
 instruments: cello
 ---
 
-// Every feature of ChartDown 0.11, one section each.
+// Every feature of ChartDown 1.0, one section each.
 // Each section name starts with its section number in SPEC.md.
 // Lines that start with // are comments and are not shown.
 
@@ -515,7 +515,7 @@ x | 1! x:3 | 4 | % | <1> | =
 {coda} {f} 4 | 5 | <1>~
 `,
 north: String.raw`---
-chartdown: 0.11
+chartdown: 1.0
 title: Northbound (example song)
 artists: ChartDown examples
 key: A
@@ -557,7 +557,7 @@ feel: Driving eighths
 {coda} {f} 4 | 5 | 6m 5 | <1>~
 `,
 grace: String.raw`---
-chartdown: 0.11
+chartdown: 1.0
 title: Amazing Grace
 artists: John Newton (words), Virginia Harmony 1831, arr. Edwin O. Excell 1900
 key: G
@@ -683,7 +683,7 @@ const ROLE_ALIAS = {all:'all',band:'all',everyone:'all',drums:'drums',drum:'drum
 const ROLE_LABEL = {drums:'Drums',bass:'Bass',keys:'Keys',gtr:'Guitar',vox:'Vocals',sax:'Saxophone',tpt:'Trumpet',tbn:'Trombone',vln:'Violin'};
 let CUSTOM = {};
 // Spec 3: versions this parser reads. Any other is a warning, and the file is still read.
-const READABLE = ['0.3', '0.4', '0.5', '0.6', '0.7', '0.8', '0.9', '0.10', '0.11'];
+const READABLE = ['0.3', '0.4', '0.5', '0.6', '0.7', '0.8', '0.9', '0.10', '0.11', '1.0'];
 const roleLabel = r => L.roles[r] || ROLE_LABEL[r] || CUSTOM[r] || (r.charAt(0).toUpperCase() + r.slice(1));
 function parseRoles(s){
   const parts = s.split(/[,\/&\s]+/).filter(Boolean).map(x => x.toLowerCase());
@@ -1140,7 +1140,7 @@ function toJSON(doc){
 }
 
 /* ---------- Canonical text (spec Appendix C) ---------- */
-const WRITES = '0.11';
+const WRITES = '1.0';
 const HEAD_ORDER = ['instruments','title','artists','key','tempo','meter','feel','numbering'];
 const NAV_START = ['segno','coda'];
 const NAV_TEXT = {segno:'segno', coda:'coda', tocoda:'to coda', fine:'fine', ds:'D.S.', dsalcoda:'D.S. al coda',
@@ -1247,7 +1247,7 @@ en: {
   restored:'Your last chart is back. It\u2019s saved in this browser only.', replaced:'Your chart was replaced.', undo:'Bring it back',
   saved: f => 'Downloaded ' + f + '.', opened: f => 'Opened ' + f + '.', openFail:'Couldn\u2019t read that file.', untitled:'chart',
   template: String.raw`---
-chartdown: 0.11
+chartdown: 1.0
 title: My song
 key: G
 tempo: 72
@@ -1281,7 +1281,7 @@ es: {
   restored:'Volvió tu último chart. Solo se guarda en este navegador.', replaced:'Se reemplazó tu chart.', undo:'Recuperarlo',
   saved: f => 'Se descargó ' + f + '.', opened: f => 'Se abrió ' + f + '.', openFail:'No se pudo leer ese archivo.', untitled:'chart',
   template: String.raw`---
-chartdown: 0.11
+chartdown: 1.0
 title: Mi canción
 key: G
 tempo: 72

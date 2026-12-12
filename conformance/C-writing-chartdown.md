@@ -16,7 +16,7 @@ checks it gives the same chart, and that writing it again changes nothing.
 
 ```canonical
 ---
-chartdown: 0.11
+chartdown: 1.0
 ---
 
 ## Verse
@@ -35,7 +35,7 @@ x
 
 ```canonical
 ---
-chartdown: 0.11
+chartdown: 1.0
 ---
 
 ## A
@@ -59,7 +59,7 @@ tempo: 76
 
 ```canonical
 ---
-chartdown: 0.11
+chartdown: 1.0
 title: Open Road
 key: G
 tempo: 76
@@ -88,7 +88,7 @@ instruments: cello
 
 ```canonical
 ---
-chartdown: 0.11
+chartdown: 1.0
 instruments: cello
 ---
 
@@ -116,7 +116,7 @@ instruments: cello
 
 ```canonical
 ---
-chartdown: 0.11
+chartdown: 1.0
 ---
 
 ## Chorus
@@ -152,7 +152,7 @@ tempo: 76
 
 ```canonical
 ---
-chartdown: 0.11
+chartdown: 1.0
 key: G
 tempo: 76
 meter: 4/4
@@ -191,7 +191,7 @@ tempo: 58
 
 ```canonical
 ---
-chartdown: 0.11
+chartdown: 1.0
 tempo: 58
 meter: 6/8
 ---
@@ -225,7 +225,7 @@ tempo: 72 q
 
 ```canonical
 ---
-chartdown: 0.11
+chartdown: 1.0
 tempo: 72 q
 ---
 
@@ -260,7 +260,7 @@ tempo: 80
 
 ```canonical
 ---
-chartdown: 0.11
+chartdown: 1.0
 tempo: 80
 ---
 
@@ -299,7 +299,7 @@ key: G
 
 ```canonical
 ---
-chartdown: 0.11
+chartdown: 1.0
 key: G
 ---
 
@@ -327,7 +327,7 @@ key: G
 
 ```canonical
 ---
-chartdown: 0.11
+chartdown: 1.0
 ---
 
 ## A
@@ -351,7 +351,7 @@ chartdown: 0.11
 
 ```canonical
 ---
-chartdown: 0.11
+chartdown: 1.0
 ---
 
 ## Intro
@@ -374,7 +374,7 @@ chartdown: 0.11
 
 ```canonical
 ---
-chartdown: 0.11
+chartdown: 1.0
 ---
 
 ## A
@@ -392,7 +392,7 @@ chartdown: 0.11
 
 ```canonical
 ---
-chartdown: 0.11
+chartdown: 1.0
 ---
 
 ## A
@@ -411,7 +411,7 @@ chartdown: 0.11
 
 ```canonical
 ---
-chartdown: 0.11
+chartdown: 1.0
 ---
 
 ## A
@@ -427,7 +427,7 @@ chartdown: 0.11
 
 ```canonical
 ---
-chartdown: 0.11
+chartdown: 1.0
 ---
 
 ## A
@@ -443,7 +443,7 @@ chartdown: 0.11
 
 ```canonical
 ---
-chartdown: 0.11
+chartdown: 1.0
 ---
 
 ## A
@@ -459,7 +459,7 @@ chartdown: 0.11
 
 ```canonical
 ---
-chartdown: 0.11
+chartdown: 1.0
 ---
 
 ## A
@@ -475,7 +475,7 @@ x:2 R[ 1 3 x 5:1 ]:2 | R[ 1:2 3:2 ]
 
 ```canonical
 ---
-chartdown: 0.11
+chartdown: 1.0
 ---
 
 ## A
@@ -491,7 +491,7 @@ x R[ 1 3 x 5:1 ] | R[ 1 3 ]
 
 ```canonical
 ---
-chartdown: 0.11
+chartdown: 1.0
 ---
 
 ## A
@@ -508,7 +508,7 @@ chartdown: 0.11
 
 ```canonical
 ---
-chartdown: 0.11
+chartdown: 1.0
 ---
 
 ## A
@@ -525,7 +525,7 @@ chartdown: 0.11
 
 ```canonical
 ---
-chartdown: 0.11
+chartdown: 1.0
 ---
 
 ## A

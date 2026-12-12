@@ -1,5 +1,5 @@
 ---
-chartdown: 0.11
+chartdown: 1.0
 title: Syntax Tour
 key: D
 tempo: 90
@@ -8,7 +8,7 @@ feel: Straight
 instruments: cello
 ---
 
-// Every feature of ChartDown 0.11, one section each.
+// Every feature of ChartDown 1.0, one section each.
 // Each section name starts with its section number in SPEC.md.
 // Lines that start with // are comments and are not shown.
 

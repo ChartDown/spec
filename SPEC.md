@@ -1,6 +1,6 @@
 # ChartDown Specification
 
-**Version 0.11 (draft)** · File extension: `.chartdown` · Encoding: UTF-8
+**Version 1.0 (release candidate)** · File extension: `.chartdown` · Encoding: UTF-8
 
 This specification is released under CC0 1.0 Universal. Anyone may implement,
 extend, or redistribute it, with no permission needed.
@@ -60,7 +60,7 @@ Each line is `name: value`. Names are case-insensitive.
 
 | Name | Meaning | Example |
 |---|---|---|
-| `chartdown` | Version of this spec the file was written for | `0.11` |
+| `chartdown` | Version of this spec the file was written for | `1.0` |
 | `instruments` | Extra instrument roles used in this file (see 4.1) | `cello, banjo` |
 | `title` | Song title | `Open Road` |
 | `artists` | Writers or artists | `A, B` |
@@ -101,7 +101,18 @@ From 1.0 on:
 
 A parser for a 1.x version reads every 1.x version up to its own. A file that
 declares a later 1.x version may use things it does not know yet, which give
-warnings (13), and everything else in the file still reads.
+warnings (13), and everything else in the file still reads. A 1.x parser MAY
+read a file that declares a 0.x version by its own rules, with no warning for
+the version; the changelog (17) says what read differently before 1.0.
+
+**Release candidate.** This text is the release candidate for 1.0. Files
+written for it declare `chartdown: 1.0`, the same as they will once it is
+final. While it is a candidate, it changes only to fix a mistake, and the
+changelog says how. It stops being a candidate, with no change to the syntax,
+when ChartDown/parser passes every case in `conformance/` and the ChartDown
+App reads and writes 1.0 charts with it, after at least 30 days with no change
+to how a chart reads. A fix that changes how a chart with no warnings reads
+starts the 30 days again.
 
 **Minor keys.** In a minor key, `1` is the tonic. The tonic chord is `1m` and
 the relative major is `b3`. Example: in `key: Em`, `1m` is Em and `b3` is G.
@@ -824,6 +835,11 @@ middle of a row (`@key` changes the key from the next row, 11.1).
 
 ## 17. Changelog
 
+- **1.0 (release candidate)** No change to the syntax: a 0.11 chart reads the
+  same, with the same JSON form and canonical text, apart from the version
+  `chartdown: 1.0`. The compatibility rules in 3 apply from here on. How the
+  candidate becomes 1.0 is in 3.
+
 - **0.11** Marks a band plays by: vamps (`:| vamp`, 10), accents (`4>`, 8),
   `^` for a stab (8),
   optional chords (`(5)`, 8), two-bar repeats (`%%`, 7), feel marks
@@ -896,7 +912,7 @@ know.
 
 ```json
 {
-  "chartdown": "0.11",
+  "chartdown": "1.0",
   "meta": { "title": "Open Road", "key": "G", "tempo": "76" },
   "key": "G",
   "minor": false,
@@ -1021,7 +1037,7 @@ The writer reads `key`, `meter` and `tempo` from `meta` the way a parser does
 
 ```
 ---
-chartdown: 0.11
+chartdown: 1.0
 title: Open Road
 key: G
 tempo: 76

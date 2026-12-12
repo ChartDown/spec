@@ -1,7 +1,7 @@
 # ChartDown conformance cases
 
 The official test cases for the [ChartDown specification](../SPEC.md) (version
-0.11, see Appendix B). One file per spec section with parser rules, from
+1.0, see Appendix B). One file per spec section with parser rules, from
 `02-file-structure.md` to `15-grammar.md`, and `C-writing-chartdown.md` for
 writers (Appendix C). Each case checks one rule.
 
