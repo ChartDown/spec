@@ -7,7 +7,7 @@ Las reglas completas están en la [especificación](../SPEC.md) (en inglés).
 
 ```
 ---
-chartdown: 0.11
+chartdown: 1.0
 title: Open Road
 key: G
 tempo: 76

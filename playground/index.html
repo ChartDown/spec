@@ -152,10 +152,11 @@ details dd{margin:0;color:var(--faint)}
 .bar.rs{border-left:6px double var(--ink)}
 .bar.re{border-right:6px double var(--ink)}
 .bar.end{border-top:1.5px solid var(--ink)}
-.tags{position:absolute;top:4px;left:8px;right:8px;display:flex;gap:8px;align-items:baseline;font-size:13px;line-height:1.2}
+.tags{margin-top:-20px;margin-bottom:4px;display:flex;flex-wrap:wrap;gap:2px 8px;align-items:baseline;font-size:13px;line-height:1.2}
+.tags>span{white-space:nowrap}
 .endlab{font-weight:700}
 .dyn{font-style:italic;font-weight:600;color:var(--blue);font-size:14px}
-.cue{color:var(--red);font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cue{color:var(--red);font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:100%}
 .times{margin-left:auto;font-weight:700;color:var(--ink)}
 .chords{display:flex;align-items:baseline;justify-content:space-around;gap:6px}
 .ch{position:relative;font:600 34px/1 var(--num);text-align:center;white-space:nowrap}
@@ -164,6 +165,8 @@ details dd{margin:0;color:var(--faint)}
 .ch.hold::before{content:'';position:absolute;left:50%;top:52%;width:1.1em;height:1.1em;border:1.5px solid var(--ink);transform:translate(-50%,-50%) rotate(45deg)}
 .ch .pu{font-size:.65em;margin-right:3px;color:var(--blue)}
 .ch .mk{position:absolute;top:-13px;left:50%;transform:translateX(-50%);font:700 15px/1 var(--ui);color:var(--blue)}
+.ch.hold .mk{top:-26px}
+.bar:has(.ch.hold .mk){padding-top:36px}
 .nc{font:600 20px var(--num);color:var(--faint);text-align:center}
 .riff{display:flex;align-items:baseline;gap:4px;border-bottom:2px solid var(--blue);padding-bottom:1px;font:600 28px/1 var(--num);min-width:0}
 .riff .rn{text-align:center;white-space:nowrap}
@@ -175,6 +178,7 @@ details dd{margin:0;color:var(--faint)}
 .order{margin:10px 0 0;font-size:15px;color:var(--faint)}
 .order b{margin-right:8px;color:var(--ink)}
 .rep,.tie{font:600 32px var(--num);color:var(--faint)}
+.rep2{position:absolute;right:-1.5px;top:50%;transform:translate(50%,-50%);z-index:1;padding:0 3px;background:var(--paper);line-height:1}
 .lyr{position:absolute;left:8px;right:8px;bottom:4px;font-size:13px;font-style:italic;color:var(--faint);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .empty{color:var(--faint)}
 
@@ -304,7 +308,7 @@ details dd{margin:0;color:var(--faint)}
 /* ---------- Samples ---------- */
 const SAMPLES = {
 road: String.raw`---
-chartdown: 0.11
+chartdown: 1.0
 title: Open Road (example song)
 artists: ChartDown examples
 key: G
@@ -355,7 +359,7 @@ feel: Straight, building
 4 | 1 | 5sus 5 | <1>~
 `,
 lantern: String.raw`---
-chartdown: 0.11
+chartdown: 1.0
 title: Lantern Bay (example song)
 artists: ChartDown examples
 key: Em
@@ -386,7 +390,7 @@ b3 | b7 | 4m:3 5:3 | 1m
 {p} b6 | b7 | <1m>~
 `,
 tour: String.raw`---
-chartdown: 0.11
+chartdown: 1.0
 title: Syntax Tour
 key: D
 tempo: 90
@@ -395,7 +399,7 @@ feel: Straight
 instruments: cello
 ---
 
-// Every feature of ChartDown 0.11, one section each.
+// Every feature of ChartDown 1.0, one section each.
 // Each section name starts with its section number in SPEC.md.
 // Lines that start with // are comments and are not shown.
 
@@ -444,7 +448,8 @@ x | 1! x:3 | 4 | % | <1> | =
 ## 8 · Expression marks
 > ' pushes an eighth early, '' a sixteenth. <1> holds, ! or ^ stabs, > accents, ~ is a fermata.
 > (5) is an optional chord: play it or keep the chord before it.
-'4 | ''5 | <1> | 4! 5^ | 4> <5>> | 1 (5) | <1>~
+'4 | ''5 | <1> | 4! 5^
+4> <5>> | 1 (5) | <1>~
 
 ## 9 · Dynamics, cues and lyric landmarks
 > Dynamics: pp p mp mf f ff cresc decresc. Cues for everyone or one player.
@@ -510,7 +515,7 @@ x | 1! x:3 | 4 | % | <1> | =
 {coda} {f} 4 | 5 | <1>~
 `,
 north: String.raw`---
-chartdown: 0.11
+chartdown: 1.0
 title: Northbound (example song)
 artists: ChartDown examples
 key: A
@@ -552,7 +557,7 @@ feel: Driving eighths
 {coda} {f} 4 | 5 | 6m 5 | <1>~
 `,
 grace: String.raw`---
-chartdown: 0.11
+chartdown: 1.0
 title: Amazing Grace
 artists: John Newton (words), Virginia Harmony 1831, arr. Edwin O. Excell 1900
 key: G
@@ -678,7 +683,7 @@ const ROLE_ALIAS = {all:'all',band:'all',everyone:'all',drums:'drums',drum:'drum
 const ROLE_LABEL = {drums:'Drums',bass:'Bass',keys:'Keys',gtr:'Guitar',vox:'Vocals',sax:'Saxophone',tpt:'Trumpet',tbn:'Trombone',vln:'Violin'};
 let CUSTOM = {};
 // Spec 3: versions this parser reads. Any other is a warning, and the file is still read.
-const READABLE = ['0.3', '0.4', '0.5', '0.6', '0.7', '0.8', '0.9', '0.10', '0.11'];
+const READABLE = ['0.3', '0.4', '0.5', '0.6', '0.7', '0.8', '0.9', '0.10', '0.11', '1.0'];
 const roleLabel = r => L.roles[r] || ROLE_LABEL[r] || CUSTOM[r] || (r.charAt(0).toUpperCase() + r.slice(1));
 function parseRoles(s){
   const parts = s.split(/[,\/&\s]+/).filter(Boolean).map(x => x.toLowerCase());
@@ -1135,7 +1140,7 @@ function toJSON(doc){
 }
 
 /* ---------- Canonical text (spec Appendix C) ---------- */
-const WRITES = '0.11';
+const WRITES = '1.0';
 const HEAD_ORDER = ['instruments','title','artists','key','tempo','meter','feel','numbering'];
 const NAV_START = ['segno','coda'];
 const NAV_TEXT = {segno:'segno', coda:'coda', tocoda:'to coda', fine:'fine', ds:'D.S.', dsalcoda:'D.S. al coda',
@@ -1242,7 +1247,7 @@ en: {
   restored:'Your last chart is back. It\u2019s saved in this browser only.', replaced:'Your chart was replaced.', undo:'Bring it back',
   saved: f => 'Downloaded ' + f + '.', opened: f => 'Opened ' + f + '.', openFail:'Couldn\u2019t read that file.', untitled:'chart',
   template: String.raw`---
-chartdown: 0.11
+chartdown: 1.0
 title: My song
 key: G
 tempo: 72
@@ -1276,7 +1281,7 @@ es: {
   restored:'Volvió tu último chart. Solo se guarda en este navegador.', replaced:'Se reemplazó tu chart.', undo:'Recuperarlo',
   saved: f => 'Se descargó ' + f + '.', opened: f => 'Se abrió ' + f + '.', openFail:'No se pudo leer ese archivo.', untitled:'chart',
   template: String.raw`---
-chartdown: 0.11
+chartdown: 1.0
 title: Mi canción
 key: G
 tempo: 72
@@ -1334,7 +1339,7 @@ function chordHTML(c, ctx){
     return '<span class="riff" aria-label="unison riff" style="flex:' + c.beats + ' 1 0">' + notes + '</span>';
   }
   if(c.t === 'rep') return '<span class="rep" aria-label="repeat previous bar">%</span>';
-  if(c.t === 'rep2') return c.part === 1 ? '<span class="rep" aria-label="repeat previous two bars">%%</span>' : '<span class="rep" aria-hidden="true">\u00b7</span>';
+  if(c.t === 'rep2') return c.part === 1 ? '<span class="rep rep2" aria-label="repeat previous two bars">%%</span>' : '<span class="rep" aria-hidden="true"></span>';
   if(c.t === 'tie') return '<span class="tie" aria-label="tied">\u2040</span>';
   const root = showRoot(c.root, ctx.mode, ctx.src, ctx.disp, ctx.minor);
   const bass = c.bass ? showRoot(c.bass, ctx.mode, ctx.src, ctx.disp, ctx.minor) : '';

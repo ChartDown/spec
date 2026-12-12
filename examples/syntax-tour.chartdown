@@ -1,5 +1,5 @@
 ---
-chartdown: 0.11
+chartdown: 1.0
 title: Syntax Tour
 key: D
 tempo: 90
@@ -8,7 +8,7 @@ feel: Straight
 instruments: cello
 ---
 
-// Every feature of ChartDown 0.11, one section each.
+// Every feature of ChartDown 1.0, one section each.
 // Each section name starts with its section number in SPEC.md.
 // Lines that start with // are comments and are not shown.
 
@@ -57,7 +57,8 @@ x | 1! x:3 | 4 | % | <1> | =
 ## 8 · Expression marks
 > ' pushes an eighth early, '' a sixteenth. <1> holds, ! or ^ stabs, > accents, ~ is a fermata.
 > (5) is an optional chord: play it or keep the chord before it.
-'4 | ''5 | <1> | 4! 5^ | 4> <5>> | 1 (5) | <1>~
+'4 | ''5 | <1> | 4! 5^
+4> <5>> | 1 (5) | <1>~
 
 ## 9 · Dynamics, cues and lyric landmarks
 > Dynamics: pp p mp mf f ff cresc decresc. Cues for everyone or one player.

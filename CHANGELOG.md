@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.0 (release candidate)
+- No change to the syntax. A 0.11 chart reads the same, with the same JSON form and canonical text; only the version line says `chartdown: 1.0`.
+- The compatibility rules (spec 3) apply from here on: a chart that reads with no warnings in 1.0 reads the same in every 1.x.
+- How the candidate becomes 1.0 (spec 3): it changes only to fix a mistake, and the label comes off when ChartDown/parser passes every conformance case and the ChartDown App reads and writes 1.0 charts with it, after at least 30 days with no change to how a chart reads.
+- A 1.x parser may read a 0.x file by its own rules, with no warning for the version (spec 3).
+- Playground: `%%` sits on the barline between its two bars, a bar's marks wrap to a second line instead of covering the chords, and marks on a held chord clear the diamond. The syntax tour's expression row is split in two.
+- Version 1.0 in the spec, examples, guides, landing, playground and conformance cases.
+
 ## 0.11 (draft)
 - Vamps: `:| vamp` repeats until the MD cues the way out. The first ending is the loop, the last the way out; the play order gives a vamp as many passes as its endings, cues and MD notes for one pass name, at least 2 (spec 10).
 - Accents: `4>`, hit it hard and let it ring. `1^`, the housetop Nashville charts draw for a choke, is a stab like `1!` (spec 8).

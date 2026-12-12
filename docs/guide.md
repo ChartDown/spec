@@ -7,7 +7,7 @@ For every rule, see the [specification](../SPEC.md).
 
 ```
 ---
-chartdown: 0.11
+chartdown: 1.0
 title: Open Road
 key: G
 tempo: 76
