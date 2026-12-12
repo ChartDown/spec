@@ -2,7 +2,7 @@
 
 ## 0.11 (draft)
 - Vamps: `:| vamp` repeats until the MD cues the way out. The first ending is the loop, the last the way out; the play order gives a vamp as many passes as its endings, cues and MD notes for one pass name, at least 2 (spec 10).
-- Accents: `4^`, hit it hard and let it ring (spec 8).
+- Accents: `4>`, hit it hard and let it ring. `1^`, the housetop Nashville charts draw for a choke, is a stab like `1!` (spec 8).
 - Optional chords: `(5)`, a passing chord the players may play or leave out (spec 8).
 - Two-bar repeats: `%%` repeats the two bars before it and counts as two bars (spec 7).
 - Feel marks: `{half time}`, `{double time}`, `{normal time}`, until the next feel mark; the tempo doesn't change (spec 9).
@@ -14,7 +14,7 @@
 - Roadmap: layers (a companion spec, anchored by 5.4) and `capo` may come in 1.x; hairpins with their own syntax, rehearsal marks and key changes inside a row are not planned (spec 16).
 - **Changes in how a 0.10 chart reads:**
   - A quality with a sign outside the list in spec 6 (`1^7`, `1:2/3`, `5*`) can't be read, with a warning. In 0.10 it passed through as the quality.
-  - `1^`, `1!^` and `(5)` are marks, not qualities or warnings.
+  - `1^` is a stab and `1>` an accent, where they were qualities. `(5)` is an optional chord, where it was a warning.
   - `{half time}`, `{double time}` and `{normal time}` are feel marks, not cues.
   - `{drums: p}`, `{2x: f}` and other dynamics with instruments or passes are dynamics, not cues.
   - Braces with only signs (`{<}`, `{*}`) are a warning and add nothing, where they were cues. They are kept for later versions.

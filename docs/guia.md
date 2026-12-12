@@ -78,8 +78,8 @@ Una app compatible con ChartDown puede mostrarle a cada músico solo las notas d
 | `{half time}` `{double time}` `{normal time}` | Cambia el feel desde este compás; el tempo no cambia |
 | `'4` | Anticipación (push): se toca antes (una corchea) |
 | `''4` | Anticipación corta: una semicorchea antes |
-| `1!` | Corte: corto y acentuado |
-| `4^` | Acento: golpe fuerte que sigue sonando |
+| `1!` o `1^` | Corte (choke): corto y acentuado |
+| `4>` | Acento: golpe fuerte que sigue sonando |
 | `(5)` | Acorde opcional: tócalo o mantén el acorde anterior |
 | `<1>` | Sostener el acorde todo el compás |
 | `=` | Seguir sosteniendo en el siguiente compás |

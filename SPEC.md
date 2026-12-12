@@ -394,7 +394,7 @@ format.
 Marks attach to a chord. Order inside a token:
 
 `'` or `''` (push) · `(` `)` (optional) · `<` `>` (hold) · chord · `:beats` ·
-`^`, `!` and `~`
+`>`, `!` (or `^`) and `~`
 
 | Mark | Where | Meaning | Example |
 |---|---|---|---|
@@ -402,13 +402,14 @@ Marks attach to a chord. Order inside a token:
 | `''` | before | **Short push**: play early, a sixteenth note ahead | `''4` |
 | `<` `>` | around | **Hold**: a long sustained chord (diamond) | `<1>` |
 | `(` `)` | around | **Optional chord**: a passing chord the players may play or leave out, keeping the chord before it | `(5)` |
-| `^` | after | **Accent**: hit it hard, and let it ring | `4^` |
-| `!` | after | **Stab**: short, accented, cut off | `1!` |
+| `>` | after | **Accent**: hit it hard, and let it ring | `4>` |
+| `!` or `^` | after | **Stab** (choke): short, accented, cut off. `^` is the housetop many Nashville charts draw for it | `1!`, `1^` |
 | `~` | after | **Fermata**: hold until cued | `<1>~` |
 
 Pushes are note values (eighth, sixteenth), whatever the meter. Several marks
-can combine: `'4:2!`, `(<5>)`, `'1^~`. The marks after the chord may come in
-any order. A stab is already accented, so `1^!` reads as `1!` with an accent.
+can combine: `'4:2!`, `(<5>)`, `'1>~`. The marks after the chord may come in
+any order, and `1^!` is one stab. A `>` right after `<chord` closes the hold,
+so `<1>` is a hold and `<1>>` an accented hold.
 
 The parentheses go around the chord and its hold, inside the push and before
 `:beats`: `'(5):2`. An optional chord takes its share of the bar like any
@@ -768,7 +769,7 @@ token      = "%%" / "%" / "=" / rest / riff / chord-tok
 rest       = ( "x" / "X" ) [ ":" number ]
 riff       = "R[" *WSP riff-note *( 1*WSP riff-note ) *WSP "]" [ ":" number ]
 riff-note  = ( root / "x" ) [ ":" number ]
-chord-tok  = [ "''" / "'" ] ( held / "(" held ")" ) [ ":" number ] *( "^" / "!" / "~" )
+chord-tok  = [ "''" / "'" ] ( held / "(" held ")" ) [ ":" number ] *( ">" / "!" / "^" / "~" )
 held       = chord / "<" chord ">"
 chord      = root quality [ "/" root ]
 root       = number-root / letter-root
@@ -823,13 +824,14 @@ middle of a row (`@key` changes the key from the next row, 11.1).
 
 ## 17. Changelog
 
-- **0.11** Marks a band plays by: vamps (`:| vamp`, 10), accents (`4^`, 8),
+- **0.11** Marks a band plays by: vamps (`:| vamp`, 10), accents (`4>`, 8),
+  `^` for a stab (8),
   optional chords (`(5)`, 8), two-bar repeats (`%%`, 7), feel marks
   (`{half time}`, `{double time}`, `{normal time}`, 9) and dynamics for some
   players or one pass (`{drums: p}`, 9). Bar numbers are defined (5.4).
   Renderers offer letter views for Bb, Eb and F instruments (12). Changes in
   how a 0.10 chart reads: a quality with a sign outside 6's list (`1^7`,
-  `1:2/3`) can't be read, where it passed through; `1^`, `1!^` and `(5)` are
+  `1:2/3`) can't be read, where it passed through; `1^`, `1>` and `(5)` are
   marks; `{half time}`, `{double time}` and `{normal time}` are feel marks,
   not cues; `{drums: p}` and `{2x: f}` are dynamics, not cues; braces with
   only signs (`{<}`) are a warning, not a cue. JSON form: `accent`,
@@ -957,7 +959,7 @@ know.
 | `cues[].passes`, `notes[].passes` | Passes from 9.1, empty for every pass |
 | `items[].type` | `chord`, `rest` (`x`), `riff`, `repeat` (`%`), `repeat2` (`%%`) or `tie` (`=`) |
 | `repeat2` `part` | `%%` gives two bars (5.4): the first holds `{ "type": "repeat2", "part": 1 }`, with the bar's cues and marks, and the second `{ "type": "repeat2", "part": 2 }` alone |
-| `accent`, `optional` | Chord marks `^` and `( )` (8) |
+| `accent`, `optional` | Chord marks `>` and `( )` (8). `stab` is `true` for `!` and for `^` |
 | `root`, `bass` | As written (number or letter) |
 | `quality` | In its canonical form (see 6), or as written when it is not in the vocabulary |
 | `degree`, `bassDegree` | Semitones above the row's tonic, 0 to 11 (see 12), whatever the numbering |
@@ -1110,7 +1112,7 @@ where in the bar each one goes).
 
 | Item | Written |
 |---|---|
-| `chord` | Push (`'` or `''`), `(` when it is optional, the chord in `< >` when it is a hold, `)` when it is optional, `:beats` (below), then `^` for an accent, `!` for a stab and `~` for a fermata: `'4:2!`, `<1>~`, `(5)`, `4^~` |
+| `chord` | Push (`'` or `''`), `(` when it is optional, the chord in `< >` when it is a hold, `)` when it is optional, `:beats` (below), then `>` for an accent, `!` for a stab (also when it was written `^`) and `~` for a fermata: `'4:2!`, `<1>~`, `(5)`, `4>~` |
 | chord itself | `root`, `quality` (in its canonical form, 6), `/` and `bass` when there is one: `6m7`, `1/3`, `Bbmaj7/D` |
 | `rest` | `x`, with `:beats` (below) |
 | `riff` | `R[ ` notes separated by spaces ` ]`, then `:beats` (below). A note is its `root`, or `x` for a rest, with `:beats` (below) |

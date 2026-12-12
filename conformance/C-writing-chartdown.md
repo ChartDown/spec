@@ -516,11 +516,11 @@ chartdown: 0.11
 5
 ```
 
-### C.5 Optional and accented chords: parentheses around the hold, ^ before ! and ~
+### C.5 Optional and accented chords: parentheses around the hold, then > before ! and ~; ^ is written !
 
 ```chartdown
 ## A
-'(<5>):2~^ 1:2 | (4) 1!^
+'(<5>):2~> 1:2 | (4) 1^>
 ```
 
 ```canonical
@@ -529,5 +529,5 @@ chartdown: 0.11
 ---
 
 ## A
-'(<5>)^~ 1 | (4) 1^!
+'(<5>)>~ 1 | (4) 1>!
 ```

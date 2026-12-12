@@ -799,7 +799,7 @@ instruments: cello
 
 ```chartdown
 ## A
-|: ''(<6m7/5>):3^!~ 1 | 4 | %% :| VAMP
+|: ''(<6m7/5>):3>!~ 1 | 4 | %% :| VAMP
 ```
 
 ```json

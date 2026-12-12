@@ -78,8 +78,8 @@ A ChartDown app can show each player only the notes for their instrument.
 | `{half time}` `{double time}` `{normal time}` | Change the feel from this bar on; the tempo stays the same |
 | `'4` | Push: play it early (an eighth note) |
 | `''4` | Short push: a sixteenth note early |
-| `1!` | Stab: short and accented |
-| `4^` | Accent: hit it hard and let it ring |
+| `1!` or `1^` | Stab (choke): short and accented |
+| `4>` | Accent: hit it hard and let it ring |
 | `(5)` | Optional chord: play it, or keep the chord before it |
 | `<1>` | Hold the chord for the bar |
 | `=` | Keep holding into the next bar |
