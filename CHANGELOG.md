@@ -1,5 +1,29 @@
 # Changelog
 
+## 0.11 (draft)
+- Vamps: `:| vamp` repeats until the MD cues the way out. The first ending is the loop, the last the way out; the play order gives a vamp as many passes as its endings, cues and MD notes for one pass name, at least 2 (spec 10).
+- Accents: `4>`, hit it hard and let it ring. `1^`, the housetop Nashville charts draw for a choke, is a stab like `1!` (spec 8).
+- Optional chords: `(5)`, a passing chord the players may play or leave out (spec 8).
+- Two-bar repeats: `%%` repeats the two bars before it and counts as two bars (spec 7).
+- Feel marks: `{half time}`, `{double time}`, `{normal time}`, until the next feel mark; the tempo doesn't change (spec 9).
+- Dynamics for some players or one pass: `{drums: p}`, `{2x: f}`, `{2x bass: ff}`. Only dynamics take instruments and passes (spec 9).
+- `{cresc}` and `{decresc}` last until the next dynamic, and a renderer may draw them as a hairpin (spec 9).
+- Bar numbers are defined: from 1 in each section, across its rows, repeats not expanded; a pickup is bar 0; `%%` counts two; a `@use` copy numbers from 1; section names match without case or outer spaces (spec 5.4).
+- Letter views for Bb, Eb and F instruments, picked by the player (spec 12).
+- `:beats` says where a chord falls, not a full rhythm; a swing or triplet feel goes in `feel` (spec 5.1).
+- Roadmap: layers (a companion spec, anchored by 5.4) and `capo` may come in 1.x; hairpins with their own syntax, rehearsal marks and key changes inside a row are not planned (spec 16).
+- **Changes in how a 0.10 chart reads:**
+  - A quality with a sign outside the list in spec 6 (`1^7`, `1:2/3`, `5*`) can't be read, with a warning. In 0.10 it passed through as the quality.
+  - `1^` is a stab and `1>` an accent, where they were qualities. `(5)` is an optional chord, where it was a warning.
+  - `{half time}`, `{double time}` and `{normal time}` are feel marks, not cues.
+  - `{drums: p}`, `{2x: f}` and other dynamics with instruments or passes are dynamics, not cues.
+  - Braces with only signs (`{<}`, `{*}`) are a warning and add nothing, where they were cues. They are kept for later versions.
+  - `%%` and `:| vamp` were warnings and now read.
+- JSON form: `accent` and `optional` on chords, the `repeat2` item with its `part`, and `vamp`, `timeFeel` and `roleDynamics` on bars (Appendix A). Canonical text: where each one is written (Appendix C).
+- Conformance: 20 new cases, among them a new file for 5.4 (199 in all).
+- Guides, syntax tour and playground: the new marks. The playground draws an accent as `>`, an optional chord in parentheses, `%%`, a vamp as "vamp, until cue", feel marks and dynamics for some players.
+- Version 0.11 in the spec, examples, guides, landing and playground.
+
 ## 0.10 clarifications
 - What MUST, SHOULD and MAY mean in the spec: BCP 14 (RFC 2119 and RFC 8174), only in capitals.
 - Line endings (spec 2): a parser ignores every carriage return and a byte order mark at the start, so a file saved with CRLF on Windows reads the same, with the same line numbers. Writers save LF with no byte order mark (spec C).

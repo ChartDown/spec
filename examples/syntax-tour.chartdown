@@ -1,5 +1,5 @@
 ---
-chartdown: 0.10
+chartdown: 0.11
 title: Syntax Tour
 key: D
 tempo: 90
@@ -8,7 +8,7 @@ feel: Straight
 instruments: cello
 ---
 
-// Every feature of ChartDown 0.10, one section each.
+// Every feature of ChartDown 0.11, one section each.
 // Each section name starts with its section number in SPEC.md.
 // Lines that start with // are comments and are not shown.
 
@@ -46,21 +46,27 @@ D | G | A | D
 4M7 7ø | 37b9 6m | 5+ 4(add9) | 15 b75
 
 ## 7 · Rests and repeat signs
-> x is no chord. x:3 rests three beats. % repeats the bar. = ties the chord over.
+> x is no chord. x:3 rests three beats. % repeats the bar, %% the two bars before. = ties the chord over.
 x | 1! x:3 | 4 | % | <1> | =
+1 | 4 | %%
 
 ## 7.1 · Unison riff
 > MD gtr, tpt: Unison line in single notes. Notes take :beats, x is a rest.
 1 | R[ 1 3 4 #4 5 ] | 4 | R[ 5:1 b7:1 x:2 ]
 
 ## 8 · Expression marks
-> ' pushes an eighth early, '' a sixteenth. <1> holds, ! stabs, ~ is a fermata.
-'4 | ''5 | <1> | 4! 5! | <1>~
+> ' pushes an eighth early, '' a sixteenth. <1> holds, ! or ^ stabs, > accents, ~ is a fermata.
+> (5) is an optional chord: play it or keep the chord before it.
+'4 | ''5 | <1> | 4! 5^ | 4> <5>> | 1 (5) | <1>~
 
 ## 9 · Dynamics, cues and lyric landmarks
 > Dynamics: pp p mp mf f ff cresc decresc. Cues for everyone or one player.
 {pp} 1 | {p} 4 | {mp} 5 | {mf} 1
 {f} 4 {watch me} | {ff} 5 {drums: fill} | {cresc} 1 "Short words, where we are" | {decresc} 1
+
+## 9 · Feel marks and dynamics for some players
+> half time and double time change the groove, not the tempo, until normal time.
+{half time} 1 | 4 {drums: p} | {normal time} 5 {bass, keys: f} | 1
 
 ## 9 · Tempo marks
 > rit. slows down, accel. speeds up, a tempo goes back.
@@ -74,6 +80,11 @@ x | 1! x:3 | 4 | % | <1> | =
 > |: and :| repeat, 2x or 3x counts the passes. [1] and [2] are endings.
 |: 1 | 4 | 1 | [1] 5 :| 2x
 [2] 5 4 5 1 |
+
+## 10 · Vamp
+> MD: :| vamp repeats until I cue the way out. [1] is the loop, [2] the way out.
+|: 4 | 5 {3x drums: ff} | 6m | [1] 1 :| vamp
+[2] <1>~
 
 ## 11.1 · Key changes
 > MD: Up a whole step, then a minor key. In a minor key 1m is the tonic.
